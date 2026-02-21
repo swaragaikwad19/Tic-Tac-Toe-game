@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="bootstrap.min.css">
+    <script src="bootstrap.bundle.min.js"></script>
+</head>
+
+<body>
+    <!-- Tic Tac Toe -->
+    <h1 style="text-align: center;">Tic Tac Toe</h1>
+    <div class="container" style="margin: 100px 150px;">
+        <input type="text"
+            style="text-align: center; font-size: 50px; font-weight: bold; height: 100px; width: 100px; border-right: 5px solid red; border-bottom: 5px solid blue; border-left: white; border-top: white;"
+            id="a" onclick="play('a')" value="">
+        <input type="text"
+            style="text-align: center; font-size: 50px ; font-weight: bold; height: 100px; width: 100px; border-right: 5px solid red; border-bottom: 5px solid blue; border-left: white; border-top: white;"
+            id="b" onclick="play('b')" value="">
+        <input type="text"
+            style="text-align: center; font-size: 50px ; font-weight: bold; height: 100px; width: 100px; border-right: 5px solid white; border-bottom: 5px solid blue; border-left: white; border-top: white;"
+            id="c" onclick="play('c')" value="">
+        <br>
+        <input type="text"
+            style="text-align: center; font-size: 50px ; font-weight: bold; height: 100px; width: 100px; border-right: 5px solid red; border-bottom: 5px solid blue; border-left: white; border-top: white;"
+            id="d" onclick="play('d')" value="">
+        <input type="text"
+            style="text-align: center; font-size: 50px ; font-weight: bold; height: 100px; width: 100px; border-right: 5px solid red; border-bottom: 5px solid blue; border-left: white; border-top: white;"
+            id="e" onclick="play('e')" value="">
+        <input type="text"
+            style="text-align: center; font-size: 50px ; font-weight: bold; height: 100px; width: 100px; border-right: 5px solid white; border-bottom: 5px solid blue; border-left: white; border-top: white;"
+            id="f" onclick="play('f')" value="">
+        <br>
+        <input type="text"
+            style="text-align: center; font-size: 50px ; font-weight: bold; height: 100px; width: 100px; border-right: 5px solid red; border-bottom:5px solid  white; border-left: white; border-top: white;"
+            id="g" onclick="play('g')" value="">
+        <input type="text"
+            style="text-align: center; font-size: 50px ; font-weight: bold; height: 100px; width: 100px; border-right: 5px solid red; border-bottom: 5px solid  white; border-left: white; border-top: white;"
+            id="h" onclick="play('h')" value="">
+        <input type="text"
+            style="text-align: center; font-size: 50px ; font-weight: bold; height: 100px; width: 100px; border-right: 5px solid white; border-bottom: 5px solid  white; border-left: white; border-top: white;"
+            id="i" onclick="play('i')" value="">
+    </div>
+    <script>
+        var pressed = "X";
+        function play(id) {
+            let box = document.getElementById(id);
+            if ((pressed != "X")) {
+                pressed = "X";
+                box.value = "X";
+            } else {
+                pressed = "O";
+                box.value = "O";
+            }
+            checkwinloss();
+
+        }
+        function checkwinloss() {
+            let a = document.getElementById("a").value;
+            let b = document.getElementById("b").value;
+            let c = document.getElementById("c").value;
+            let d = document.getElementById("d").value;
+            let e = document.getElementById("e").value;
+            let f = document.getElementById("f").value;
+            let g = document.getElementById("g").value;
+            let h = document.getElementById("h").value;
+            let i = document.getElementById("i").value;
+
+            if ((a == "X" && b == "X" && c == "X") ||
+                (d == "X" && e == "X" && f == "X") ||
+                (g == "X" && h == "X" && i == "X") ||
+                (a == "X" && e == "X" && i == "X") ||
+                (c == "X" && e == "X" && g == "X") ||
+                (a == "X" && d == "X" && g == "X") ||
+                (b == "X" && e == "X" && h == "X") ||
+                (c == "X" && f == "X" && i == "X")) {
+                alert("X wins!!!")
+            } else if(
+                (a == "O" && b == "O" && c == "O") ||
+                (d == "O" && e == "O" && f == "O") ||
+                (g == "O" && h == "O" && i == "O") ||
+                (a == "O" && e == "O" && i == "O") ||
+                (c == "O" && e == "O" && g == "O") ||
+                (a == "O" && d == "O" && g == "O") ||
+                (b == "O" && e == "O" && h == "O") ||
+                (c == "O" && f == "O" && i == "O")) {
+                alert("O wins !!!")
+            }
+        }
+    </script>
+
+</body>
+
+</html>
